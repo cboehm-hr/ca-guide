@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Advisor Guide — PALO IT Australia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #007A7A;
+    --teal-light: #E6F4F4;
+    --teal-mid: #C2E0E0;
+    --orange: #E8521A;
+    --orange-light: #FDF0EB;
+    --dark: #1A2330;
+    --mid: #4A5568;
+    --muted: #718096;
+    --border: #E2E8F0;
+    --bg: #F8FAFB;
+    --white: #FFFFFF;
+    --sidebar-w: 260px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--dark);
+    background: var(--bg);
+  }
+
+  /* ─── TOP NAV (SharePoint chrome simulation) ─── */
+  .sp-nav {
+    background: var(--teal);
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .sp-nav-logo {
+    font-family: 'DM Serif Display', serif;
+    color: white;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+  .sp-nav-logo span { color: rgba(255,255,255,0.6); font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 14px; margin-left: 12px; }
+  .sp-nav-links { margin-left: auto; display: flex; gap: 24px; }
+  .sp-nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13px; font-weight: 500; }
+  .sp-nav-links a:hover { color: white; }
+
+  /* ─── PAGE HEADER ─── */
+  .page-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 48px 32px;
+  }
+  .page-header-inner { max-width: 1200px; margin: 0 auto; }
+  .page-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .page-label::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: var(--teal);
+    display: inline-block;
+  }
+  .page-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    line-height: 1.15;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .page-header p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 620px;
+    margin-bottom: 24px;
+  }
+  .page-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .page-meta span { display: flex; align-items: center; gap: 5px; }
+  .badge {
+    background: var(--orange-light);
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ─── LAYOUT ─── */
+  .layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    gap: 0;
+    padding: 0 48px;
+    align-items: start;
+  }
+
+  /* ─── SIDEBAR NAV ─── */
+  .sidebar {
+    position: sticky;
+    top: 48px;
+    padding: 36px 24px 36px 0;
+    border-right: 1px solid var(--border);
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-left: 12px;
+  }
+  .sidebar-nav { list-style: none; }
+  .sidebar-nav li { margin-bottom: 2px; }
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--mid);
+    transition: all 0.15s ease;
+  }
+  .sidebar-nav a:hover { background: var(--teal-light); color: var(--teal); }
+  .sidebar-nav a.active { background: var(--teal-light); color: var(--teal); font-weight: 600; }
+  .sidebar-nav .num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sidebar-nav a.active .num, .sidebar-nav a:hover .num {
+    background: var(--teal);
+    color: white;
+  }
+  .sidebar-divider { height: 1px; background: var(--border); margin: 16px 0; }
+  .sidebar-cta {
+    margin-top: 20px;
+    background: var(--teal);
+    color: white;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .sidebar-cta strong { display: block; font-weight: 600; margin-bottom: 4px; }
+  .sidebar-cta a { color: rgba(255,255,255,0.85); font-size: 12px; }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    padding: 40px 0 80px 48px;
+    min-width: 0;
+  }
+
+  /* ─── QUICK REFERENCE BANNER ─── */
+  .quick-ref {
+    background: linear-gradient(135deg, var(--dark) 0%, #2D3F55 100%);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .quick-ref-item { }
+  .quick-ref-item .qr-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+  .quick-ref-item .qr-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.4;
+  }
+  .quick-ref-item .qr-value.highlight { color: #4DD9D9; }
+  .quick-ref-divider { width: 1px; background: rgba(255,255,255,0.12); }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-bottom: 64px;
+    scroll-margin-top: 72px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-num {
+    width: 36px;
+    height: 36px;
+    background: var(--teal);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--dark);
+    letter-spacing: -0.3px;
+  }
+
+  /* ─── SUBSECTION ─── */
+  .subsection { margin-bottom: 36px; }
+  .subsection h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+  }
+  .subsection p { color: var(--mid); margin-bottom: 10px; }
+
+  /* ─── CARDS ─── */
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+  .card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
+  .card p { font-size: 13.5px; color: var(--mid); line-height: 1.6; }
+  .card.teal { border-left: 3px solid var(--teal); }
+  .card.orange { border-left: 3px solid var(--orange); }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout.teal { background: var(--teal-light); border-left: 3px solid var(--teal); }
+  .callout.orange { background: var(--orange-light); border-left: 3px solid var(--orange); }
+  .callout.dark { background: #F0F4F8; border-left: 3px solid var(--dark); }
+  .callout-icon { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+  .callout p { font-size: 13.5px; color: var(--mid); margin: 0; }
+  .callout p strong { color: var(--dark); }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; margin: 16px 0; }
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--mid);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--teal);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── STEPS ─── */
+  .steps { margin: 20px 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-content strong { display: block; font-size: 14px; color: var(--dark); margin-bottom: 3px; }
+  .step-content p { font-size: 13.5px; color: var(--mid); margin: 0; }
+
+  /* ─── TABLE ─── */
+  .styled-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  .styled-table th {
+    background: var(--dark);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .styled-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--mid);
+    vertical-align: top;
+  }
+  .styled-table tr:nth-child(even) td { background: var(--bg); }
+  .styled-table td strong { color: var(--dark); }
+
+  /* ─── SMART GOALS ─── */
+  .smart-grid { display: grid; gap: 10px; margin: 20px 0; }
+  .smart-row {
+    display: grid;
+    grid-template-columns: 28px 120px 1fr;
+    gap: 14px;
+    align-items: start;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .smart-letter {
+    width: 28px;
+    height: 28px;
+    background: var(--teal);
+    color: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .smart-row strong { font-size: 14px; color: var(--dark); padding-top: 4px; }
+  .smart-row p { font-size: 13.5px; color: var(--mid); margin: 0; padding-top: 4px; }
+
+  /* ─── GOAL EXAMPLES ─── */
+  .goal-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .goal-weak, .goal-strong {
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .goal-weak { background: #FEF2F2; border-left: 3px solid #FC8181; }
+  .goal-strong { background: #F0FFF4; border-left: 3px solid #68D391; }
+  .goal-weak .gl { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #C53030; margin-bottom: 6px; }
+  .goal-strong .gl { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #276749; margin-bottom: 6px; }
+  .goal-weak p { color: #742A2A; }
+  .goal-strong p { color: #22543D; }
+
+  /* ─── DATE TABLE ─── */
+  .dates-list { margin: 20px 0; }
+  .date-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .date-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 4px 10px;
+    border-radius: 100px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .date-row p { font-size: 14px; color: var(--mid); margin: 0; }
+  .date-row p strong { color: var(--dark); display: block; margin-bottom: 2px; }
+
+  /* ─── ACTION CHECKLIST PANELS ─── */
+  .checklist-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .checklist-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cp-header {
+    padding: 12px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .cp-header.now { background: var(--dark); color: white; }
+  .cp-header.april { background: var(--teal); color: white; }
+  .cp-header.ongoing { background: var(--orange); color: white; }
+  .cp-header.review { background: #6B7280; color: white; }
+  .cp-body { padding: 16px 18px; }
+  .cp-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 6px 0;
+    font-size: 13.5px;
+    color: var(--mid);
+  }
+  .cp-item::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── CONTACT FOOTER ─── */
+  .contact-strip {
+    background: var(--dark);
+    border-radius: 12px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 48px;
+  }
+  .contact-strip h3 { font-family: 'DM Serif Display', serif; color: white; font-size: 22px; margin-bottom: 4px; }
+  .contact-strip p { color: rgba(255,255,255,0.6); font-size: 14px; }
+  .contact-strip a {
+    background: var(--teal);
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* ─── STREAM CARDS ─── */
+  .stream-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .stream-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .stream-card h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .stream-card p { font-size: 13.5px; color: var(--mid); margin-bottom: 10px; }
+  .stream-examples { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 0 24px; }
+    .sidebar { display: none; }
+    .main { padding: 32px 0; }
+    .card-grid, .card-grid-3, .goal-compare, .checklist-panels, .stream-grid { grid-template-columns: 1fr; }
+    .quick-ref { grid-template-columns: 1fr 1fr; }
+    .smart-row { grid-template-columns: 28px 1fr; }
+    .smart-row strong { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SharePoint Nav -->
+<nav class="sp-nav">
+  <div class="sp-nav-logo">PALO IT <span>People & Culture</span></div>
+  <div class="sp-nav-links">
+    <a href="#">Home</a>
+    <a href="#">HR Hub</a>
+    <a href="#">Leapsome</a>
+    <a href="#">Policies</a>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-label">People & Culture</div>
+    <h1>Career Advisor Guide</h1>
+    <p>Everything Tech Leads (L4) and Principals (L5) need to support their mentees, set great goals, and navigate the annual review cycle.</p>
+    <div class="page-meta">
+      <span>📅 Updated March 2026</span>
+      <span>👤 Maintained by Casey Boehm</span>
+      <span class="badge">⚡ Goals due end of April 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Layout -->
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-label">On this page</div>
+    <ul class="sidebar-nav">
+      <li><a href="#role" class="active"><span class="num">1</span> Your Role as CA</a></li>
+      <li><a href="#leapsome"><span class="num">2</span> Leapsome</a></li>
+      <li><a href="#onetoones"><span class="num">3</span> Running 1:1s</a></li>
+      <li><a href="#goals"><span class="num">4</span> Goal Setting</a></li>
+      <li><a href="#streams"><span class="num">5</span> Contribution Streams</a></li>
+      <li><a href="#gene2"><span class="num">6</span> Gen-e2 Working Groups</a></li>
+      <li><a href="#dates"><span class="num">7</span> Key Dates & Checklist</a></li>
+    </ul>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-cta">
+      <strong>Questions?</strong>
+      Reach out to Casey in HR for support with any CA responsibilities.
+      <br><a href="mailto:casey.boehm@palo-it.com">casey.boehm@palo-it.com</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Quick Reference Banner -->
+    <div class="quick-ref">
+      <div class="quick-ref-item">
+        <div class="qr-label">Goals deadline</div>
+        <div class="qr-value highlight">End of April 2026</div>
+      </div>
+      <div class="quick-ref-divider"></div>
+      <div class="quick-ref-item">
+        <div class="qr-label">Goals per mentee</div>
+        <div class="qr-value">2–3 SMART objectives</div>
+      </div>
+      <div class="quick-ref-divider"></div>
+      <div class="quick-ref-item">
+        <div class="qr-label">Platform</div>
+        <div class="qr-value">Leapsome (app.leapsome.com)</div>
+      </div>
+      <div class="quick-ref-divider"></div>
+      <div class="quick-ref-item">
+        <div class="qr-label">1:1 cadence</div>
+        <div class="qr-value">Monthly minimum</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: Role -->
+    <section class="section" id="role">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Your Role as a Career Advisor</h2>
+      </div>
+
+      <div class="subsection">
+        <p>Every Palowan is assigned a dedicated Career Advisor — a trusted partner who helps them grow, stay on track, and make the most of their time at PALO IT. As a CA, you are not just a line manager. You are a guide, a sounding board, and an advocate for your mentee's development and career progression.</p>
+        <p style="margin-top:10px;">Your role spans three core areas:</p>
+        <div class="card-grid" style="margin-top:16px;">
+          <div class="card teal">
+            <div class="card-icon">🎯</div>
+            <h4>Goal Setting</h4>
+            <p>Help mentees set meaningful, SMART goals in Leapsome aligned to their role and PALO IT's 2026 strategy.</p>
+          </div>
+          <div class="card teal">
+            <div class="card-icon">🌱</div>
+            <h4>Growth & Development</h4>
+            <p>Co-create a Development Plan capturing learning priorities, certifications, and stretch opportunities.</p>
+          </div>
+          <div class="card teal">
+            <div class="card-icon">💬</div>
+            <h4>Ongoing Support</h4>
+            <p>Provide a regular, safe space to raise challenges, celebrate wins, and get guidance through monthly 1:1s.</p>
+          </div>
+          <div class="card teal">
+            <div class="card-icon">🏆</div>
+            <h4>Career Committee</h4>
+            <p>Present a structured assessment covering progress, strengths, evaluation rating, and salary recommendation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>What Your Mentees Expect From You</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">✓</div>
+            <div class="step-content">
+              <strong>Monthly 1:1 meetings</strong>
+              <p>A consistent, scheduled space — not ad hoc — to discuss goals, challenges, and progress.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">✓</div>
+            <div class="step-content">
+              <strong>Proactive goal support</strong>
+              <p>Don't wait for your mentee to come to you. Prompt them before deadlines and check whether their goals still reflect where they are.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">✓</div>
+            <div class="step-content">
+              <strong>Honest, constructive feedback</strong>
+              <p>Share what they're doing well and where they need to grow. Be specific and evidence-based, not vague.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">✓</div>
+            <div class="step-content">
+              <strong>Advocacy at Career Committee</strong>
+              <p>Your mentees trust you to represent their year fairly and objectively, including recognising non-billable contributions.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">✓</div>
+            <div class="step-content">
+              <strong>Development-focused conversations</strong>
+              <p>Not just project updates. Ask about certifications, skills they want to build, stream contributions, and where they want to be in 12 months.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Leapsome -->
+    <section class="section" id="leapsome">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>The Leapsome Platform</h2>
+      </div>
+
+      <div class="subsection">
+        <p>Leapsome is PALO IT's platform for performance, learning, and goal alignment. As a CA, you'll use it to set and track your mentees' goals, run structured 1:1s, and support the Annual Review process.</p>
+        <div class="card-grid" style="margin-top:16px;">
+          <div class="card">
+            <h4>Goals</h4>
+            <p>Set, track, and update individual goals. All Palowan goals are logged here and reviewed at Annual Review.</p>
+          </div>
+          <div class="card">
+            <h4>Meetings</h4>
+            <p>Schedule recurring 1:1s, set agendas, and document action items. Syncs with Outlook calendar.</p>
+          </div>
+          <div class="card">
+            <h4>Reviews</h4>
+            <p>Complete the Manager's Review and submit the Overall Evaluation Rating before Career Committee.</p>
+          </div>
+          <div class="card">
+            <h4>Feedback & Praise</h4>
+            <p>Give timely feedback visible to the recipient, or celebrate wins publicly with Praise.</p>
+          </div>
+        </div>
+
+        <div class="callout teal" style="margin-top:20px;">
+          <span class="callout-icon">💡</span>
+          <p><strong>Tip:</strong> You can view all your mentees' goals from your dashboard. Check in on progress before each 1:1 so you come prepared. Sign in at <a href="https://app.leapsome.com" target="_blank" style="color:var(--teal);">app.leapsome.com</a> with your PALO IT email.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Step-by-Step for CAs</h3>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Log in at app.leapsome.com</strong><p>Use your PALO IT email address.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Navigate to Goals</strong><p>View your mentees' goals and check progress before each 1:1.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Set up recurring 1:1s in Meetings</strong><p>Link to your Outlook invite so it auto-reflects when rescheduled.</p></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><strong>When a mentee creates a new goal, confirm:</strong><p>'Manager and contributors can see this' is selected · A % target and deadline are set · Goal purpose (Business or Development) is selected · Description captures the 'why' and approach.</p></div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-content"><strong>At review time, navigate to Reviews</strong><p>Complete the Manager's Review and submit the Overall Evaluation Rating before the Career Committee date.</p></div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Use Instant Feedback</strong><p>Give timely, specific input after client work, presentations, or major deliverables. Don't save it all for the Annual Review.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 1:1s -->
+    <section class="section" id="onetoones">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Running Effective 1:1s</h2>
+      </div>
+
+      <div class="subsection">
+        <p>Logging your 1:1s in Leapsome creates a visible record of your mentee's development conversations. At Annual Review, you and the Career Committee can see a timeline of support, challenges, and growth — not just billable hours.</p>
+        <div class="callout dark" style="margin-top:16px;">
+          <span class="callout-icon">⚠️</span>
+          <p>Avoid letting 1:1s become purely project status updates. Use the meeting to discuss goals, development, challenges, and what's next — not just what's in flight.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>What to Cover in Each 1:1</h3>
+        <table class="styled-table">
+          <thead>
+            <tr><th>Topic</th><th>What to ask / do</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Goal progress</strong></td><td>Open Leapsome before the meeting. Review goal status together. Are they on track? Has anything changed that affects what's achievable?</td></tr>
+            <tr><td><strong>Contribution stream activity</strong></td><td>Ask what non-billable work they've done since your last catch-up — R&D, upskilling, Gen-e2. Log it or prompt them to log it.</td></tr>
+            <tr><td><strong>Development plan</strong></td><td>Are they making progress toward certifications or skills? Do they need support, time, or resources?</td></tr>
+            <tr><td><strong>Challenges & wellbeing</strong></td><td>Is the workload manageable? Any interpersonal issues on project? Are they getting stretch opportunities?</td></tr>
+            <tr><td><strong>Looking ahead</strong></td><td>What's coming up in the next month? Any upcoming reviews, deadlines, or opportunities to discuss?</td></tr>
+            <tr><td><strong>Action items</strong></td><td>Close every meeting with clear next steps: who does what, by when. Log in Leapsome so they're trackable.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Goal Setting -->
+    <section class="section" id="goals">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Supporting Goal Setting</h2>
+      </div>
+
+      <div class="subsection">
+        <h3>What Makes a SMART Goal?</h3>
+        <p>All goals in Leapsome should be SMART. As a CA, your job is to challenge vague goals and help your mentee sharpen them before they go live.</p>
+        <div class="smart-grid" style="margin-top:16px;">
+          <div class="smart-row">
+            <div class="smart-letter">S</div>
+            <strong>Specific</strong>
+            <p>Name the exact outcome, project, or skill. Not 'improve communication' — e.g. 'deliver 3 client demos using Gen-e2 methodology by Q3'. If you can't picture what done looks like, it's not specific enough.</p>
+          </div>
+          <div class="smart-row">
+            <div class="smart-letter">M</div>
+            <strong>Measurable</strong>
+            <p>Define success with a number, percentage, deliverable count, or concrete milestone. e.g. 'complete GitHub Copilot certification by September 2026'.</p>
+          </div>
+          <div class="smart-row">
+            <div class="smart-letter">A</div>
+            <strong>Achievable</strong>
+            <p>Ambitious but realistic given their project commitments and bandwidth. Stretch goals are healthy — unachievable ones are demoralising and unhelpful at review time.</p>
+          </div>
+          <div class="smart-row">
+            <div class="smart-letter">R</div>
+            <strong>Relevant</strong>
+            <p>Tied to their job description, PALO IT's 2026 strategy (Gen-e2, client delivery, innovation), or a genuine personal development interest. Goals that exist just to tick a box don't serve anyone.</p>
+          </div>
+          <div class="smart-row">
+            <div class="smart-letter">T</div>
+            <strong>Time-bound</strong>
+            <p>Every goal needs a deadline. All AU goals should be active in Leapsome by end of April 2026. Deadlines should reflect each mentee's individual annual review cycle.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>What Good Looks Like</h3>
+        <div class="goal-compare">
+          <div class="goal-weak">
+            <div class="gl">❌ Weak goal</div>
+            <p>"Improve technical skills" — too vague, no measure, no deadline.</p>
+          </div>
+          <div class="goal-strong">
+            <div class="gl">✅ Strong goal</div>
+            <p>"Complete AWS Developer Associate certification by September 2026 and apply cloud architecture patterns on the Clifford Capital project."</p>
+          </div>
+        </div>
+        <div class="goal-compare">
+          <div class="goal-weak">
+            <div class="gl">❌ Weak goal</div>
+            <p>"Contribute to Gen-e2" — what does that mean? How will you know it's done?</p>
+          </div>
+          <div class="goal-strong">
+            <div class="gl">✅ Strong goal</div>
+            <p>"Lead at least one Gen-e2 squad on a client project from kick-off to delivery by June 2026, documenting learnings for the AU team."</p>
+          </div>
+        </div>
+        <div class="goal-compare">
+          <div class="goal-weak">
+            <div class="gl">❌ Weak goal</div>
+            <p>"Do more presales."</p>
+          </div>
+          <div class="goal-strong">
+            <div class="gl">✅ Strong goal</div>
+            <p>"Contribute to 2 presales proposals this cycle, supporting the delivery team with estimation, approach, and presentation materials."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Business vs Development Goals</h3>
+        <div class="card-grid">
+          <div class="card">
+            <h4>💼 Business Goals</h4>
+            <p>Tied to project delivery, client work, presales activity, Gen-e2 adoption, and contributing to PALO IT internally.</p>
+            <p style="margin-top:10px; font-size:13px; color:var(--muted);"><em>Examples: "Deliver Phase 1 of HCF on time with positive client feedback" · "Contribute to 2 presales proposals this cycle" · "Apply Gen-e2 on at least one client project"</em></p>
+          </div>
+          <div class="card">
+            <h4>🌱 Development Goals</h4>
+            <p>Focused on personal growth: certifications, technical upskilling, knowledge sharing, and learning new tools or methodologies.</p>
+            <p style="margin-top:10px; font-size:13px; color:var(--muted);"><em>Examples: "Obtain AWS Developer Associate by September 2026" · "Facilitate one knowledge-sharing session within 6 months" · "Complete Gen-e2 training and apply on a client project"</em></p>
+          </div>
+        </div>
+        <div class="callout orange" style="margin-top:16px;">
+          <span class="callout-icon">📌</span>
+          <p>Each mentee should have <strong>at least one Development goal</strong> — don't let them fill all 3 slots with Business goals only.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Goal Fields Checklist in Leapsome</h3>
+        <p>When reviewing a mentee's goal, check all of the following are set correctly:</p>
+        <ul class="checklist">
+          <li>Goal Name — specific and descriptive, not just a category label</li>
+          <li>Goal Purpose — Business or Development selected from the dropdown</li>
+          <li>Visibility — 'Manager and contributors can see this' must be selected</li>
+          <li>Metric and Target — a measurable target set (usually 0–100% or a defined count)</li>
+          <li>Deadline — a realistic date within the current review cycle</li>
+          <li>Description — context on why this goal, what success looks like, and the plan</li>
+          <li>Key Results (if applicable) — 1–2 key results for larger goals</li>
+        </ul>
+        <div class="callout teal" style="margin-top:16px;">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Without correct visibility settings, goals won't appear in the Annual Review cycle.</strong> This disadvantages your mentee — it's your job to make sure this doesn't happen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Contribution Streams -->
+    <section class="section" id="streams">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Contribution Streams</h2>
+      </div>
+
+      <div class="subsection">
+        <p>Your Annual Review looks at more than billable hours. Contribution across one or more of the four internal streams is visible, valued, and directly connected to how your mentee's performance is assessed. If contributions aren't logged in Leapsome, they don't count.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>The Four Contribution Streams</h3>
+        <div class="stream-grid">
+          <div class="stream-card">
+            <h4>🔬 R&D and Tooling</h4>
+            <p>Explore emerging technologies, build internal tools, and contribute to PALO IT's innovation pipeline.</p>
+            <div class="stream-examples">e.g. Building a POC with a new AI framework, contributing to internal tooling, writing a technical POV for the team.</div>
+          </div>
+          <div class="stream-card">
+            <h4>📚 Internal Upskilling</h4>
+            <p>Share knowledge, run workshops, mentor peers, and help build a learning culture across the team.</p>
+            <div class="stream-examples">e.g. Hosting a Dojo session, running a lunch-and-learn, creating training materials, presenting at LabFest.</div>
+          </div>
+          <div class="stream-card">
+            <h4>🏗️ AI SDLC and Architecture</h4>
+            <p>Shape how we deliver — from SDLC standards to AI-first architecture patterns.</p>
+            <div class="stream-examples">e.g. Contributing to Gen-e2 methodology, defining delivery standards, leading a Gen-e2 working group.</div>
+          </div>
+          <div class="stream-card">
+            <h4>🎓 Client Training</h4>
+            <p>Design and deliver training for clients, building their capability and strengthening our partnerships.</p>
+            <div class="stream-examples">e.g. Running a Gen-e2 workshop for a client team, delivering a tech training session, creating enablement materials.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Logging Contributions in Leapsome</h3>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Set a Development Goal tied to the stream activity</strong><p>e.g. "Contribute to the AI SDLC working group and deliver one output by [date]" — this creates a visible, trackable record.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Update goal progress regularly</strong><p>If they ran a Dojo session, that's progress toward a knowledge-sharing goal — mark it and note what was delivered.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Use the Description field to document outputs</strong><p>Links to recordings, materials created, sessions run, tools built. This evidence matters at Annual Review.</p></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Use Instant Feedback or Praise after contributions</strong><p>Creates a timestamped record of the contribution and its reception, separate from the goal itself.</p></div></div>
+        </div>
+        <div class="callout teal">
+          <span class="callout-icon">💬</span>
+          <p>Ask in every 1:1: <strong>"What stream activity have you done since we last spoke? Have you logged it?"</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Gen-e2 -->
+    <section class="section" id="gene2">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Gen-e2 Working Groups</h2>
+      </div>
+
+      <div class="subsection">
+        <p>PALO IT Australia is establishing Gen-e2 working groups to build capability across the team. These sit within the AI SDLC and Architecture and R&D and Tooling contribution streams.</p>
+        <div class="callout orange">
+          <span class="callout-icon">📌</span>
+          <p><strong>All L4 and L5 Palowans are expected to contribute to at least one Gen-e2 working group</strong> as part of their personal development plan.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Your CA Responsibilities</h3>
+        <ul class="checklist">
+          <li>Confirm your mentee has at least one Gen-e2-related goal active in Leapsome</li>
+          <li>Know which working group they are (or will be) contributing to</li>
+          <li>Follow up on their working group activity in 1:1s</li>
+          <li>Ensure their contribution is logged and visible before Annual Review</li>
+        </ul>
+        <div class="callout dark" style="margin-top:16px;">
+          <span class="callout-icon">ℹ️</span>
+          <p>Working groups are being stood up now. Look out for a Teams message to confirm stream assignments, or reach out to <a href="mailto:casey.boehm@palo-it.com" style="color:var(--teal);">Casey</a> to get your mentee connected.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Setting a Strong Gen-e2 Goal in Leapsome</h3>
+        <table class="styled-table">
+          <thead><tr><th>Field</th><th>What to set</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Goal Name</strong></td><td>Be specific about the stream and expected output. e.g. "Contribute to the AI SDLC working group and deliver one reusable prompt framework by August 2026."</td></tr>
+            <tr><td><strong>Goal Purpose</strong></td><td>Select <em>Development</em> — it reflects personal capability building in Gen-e2 methodology.</td></tr>
+            <tr><td><strong>Target</strong></td><td>Set a measurable output — not just 'participate'. At least one tangible deliverable: a workshop run, a tool built, a document published.</td></tr>
+            <tr><td><strong>Deadline</strong></td><td>Align to their annual review cycle. Don't set open-ended Gen-e2 goals.</td></tr>
+            <tr><td><strong>Description</strong></td><td>Note the working group name, their specific contribution area, and what they plan to deliver. Helps at Career Committee.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Dates & Checklist -->
+    <section class="section" id="dates">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>Key Dates & Next Steps</h2>
+      </div>
+
+      <div class="subsection">
+        <h3>Key Dates for CAs</h3>
+        <div class="dates-list">
+          <div class="date-row">
+            <div><span class="date-tag">End of April 2026</span></div>
+            <p><strong>Goal-setting deadline</strong>All L4 and L5 Palowans must have 2–3 active SMART objectives in Leapsome. You are responsible for making sure your mentees are there.</p>
+          </div>
+          <div class="date-row">
+            <div><span class="date-tag">Monthly</span></div>
+            <p><strong>1:1 check-ins</strong>Hold a recurring 1:1 with each mentee. Log agendas and action items in the Meetings module.</p>
+          </div>
+          <div class="date-row">
+            <div><span class="date-tag">Each cycle</span></div>
+            <p><strong>Goal review and update</strong>Goals should be reviewed and updated each cycle. If a mentee's project allocation changes, their goals may need to be amended.</p>
+          </div>
+          <div class="date-row">
+            <div><span class="date-tag">1.5 months before CC</span></div>
+            <p><strong>Reviewer nominations</strong>Your mentee will receive a Leapsome link to nominate reviewers. Check that clients, project leads, dojo members, and teammates are included.</p>
+          </div>
+          <div class="date-row">
+            <div><span class="date-tag">2–3 weeks before CC</span></div>
+            <p><strong>Feedback collection</strong>Start collecting 360 feedback from all relevant sources. Don't leave this to the last week.</p>
+          </div>
+          <div class="date-row">
+            <div><span class="date-tag">1 week before CC</span></div>
+            <p><strong>Manager's Review</strong>Complete the Annual Review Summary in SharePoint and submit the Manager's Review and Overall Evaluation Rating in Leapsome.</p>
+          </div>
+          <div class="date-row">
+            <div><span class="date-tag">1 day before CC</span></div>
+            <p><strong>Salary recommendation</strong>With all feedback gathered, make an objective recommendation for performance evaluation and salary increment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Your CA Action Checklist</h3>
+        <div class="checklist-panels">
+          <div class="checklist-panel">
+            <div class="cp-header now">Right now</div>
+            <div class="cp-body">
+              <div class="cp-item">Log in to Leapsome and check your mentees' current goals</div>
+              <div class="cp-item">Set up recurring 1:1 meetings in the Meetings module</div>
+              <div class="cp-item">Check visibility settings are correct on each mentee's goals</div>
+              <div class="cp-item">Identify which mentees still need to set their goals</div>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <div class="cp-header april">Before end of April</div>
+            <div class="cp-body">
+              <div class="cp-item">Each mentee has 2–3 active SMART goals in Leapsome</div>
+              <div class="cp-item">At least one goal connects to company strategy or Gen-e2</div>
+              <div class="cp-item">At least one goal is a Development goal</div>
+              <div class="cp-item">Each mentee knows which Gen-e2 working group they're in</div>
+              <div class="cp-item">Goals have deadlines aligned to their review cycle</div>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <div class="cp-header ongoing">Ongoing</div>
+            <div class="cp-body">
+              <div class="cp-item">Hold monthly 1:1s and log them in Leapsome</div>
+              <div class="cp-item">Ask about stream contributions at every check-in</div>
+              <div class="cp-item">Give Instant Feedback after notable contributions</div>
+              <div class="cp-item">Update goal progress with your mentee each session</div>
+            </div>
+          </div>
+          <div class="checklist-panel">
+            <div class="cp-header review">Before Annual Review</div>
+            <div class="cp-body">
+              <div class="cp-item">Collect 360 feedback from clients, leads, teammates, dojo members</div>
+              <div class="cp-item">Complete Manager's Review in Leapsome</div>
+              <div class="cp-item">Audit contribution log — ensure all stream activity is captured</div>
+              <div class="cp-item">Prepare Career Committee presentation covering expectations, progress, strengths, improvements, rating, and salary recommendation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <div class="contact-strip">
+      <div>
+        <h3>Questions about your CA responsibilities?</h3>
+        <p>Reach out to Casey Boehm in HR & Operations.</p>
+      </div>
+      <a href="mailto:casey.boehm@palo-it.com">casey.boehm@palo-it.com</a>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // Active sidebar nav on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.sidebar-nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const active = document.querySelector(`.sidebar-nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
